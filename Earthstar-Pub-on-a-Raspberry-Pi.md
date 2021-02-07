@@ -2,11 +2,17 @@ This was tested on a Raspberry Pi 3 Model B running a fresh install of "Raspbian
 
 ## Caveats
 
-Earthstar apps that run in the browser can usually only talk to pubs over https, not http, because of browser security policies.  So you'll need to use something like ngrok (described below) to put your raspberry pi on the internet and give it an https address.
+Earthstar **browser apps**, and Earthstar **pubs**, have to both run on **http**, or both on **https**, or they can't talk to each other because of browser restrictions.
 
-Or, you'll need to serve your Earthstar apps over http, e.g. by running them locally instead of on the internet.
+If you run your own apps locally, and your own pubs locally, they'll both be **http** which will work.
 
-You can, however, use [earthstar-cli](https://github.com/cinnamon-bun/earthstar-cli) to sync with your pub, whether or not your pub is on http or https.  That's also a good way to occasionally back it up to a different computer.
+If you want to use apps deployed to the internet, those will be **https**, so you'll have to make your own pub reachable over **https**.  There are 2 ways to do this:
+
+1. Run on a Raspberry Pi with some kind of self-signed cert or Let's Encrypt for use on your local network (I don't know how to do this)
+2. Run on a Raspberry Pi and expose to the internet through a service like ngrok or pagekite, which give you an **https** address and let anyone on the internet reach you
+3. Run a pub on a hosted service like glitch.com
+
+However you run a pub, **http** or **https**, you can always use the command-line tool [earthstar-cli](https://github.com/cinnamon-bun/earthstar-cli) to sync the pub to a local folder of sqlite files for backup purposes.  All of this http vs https stuff is just a browser limitation.
 
 ## Set up the system
 

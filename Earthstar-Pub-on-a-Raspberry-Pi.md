@@ -143,3 +143,7 @@ Keep an eye on the `~/mypub/data` folder to see which workspaces exist and how b
 Stop the pub temporarily if you want to delete workspace files from the `/data` folder.  The workspaces will probably come back because users will sync them again.  There is not yet a blocklist for workspaces -- [PRs accepted](https://github.com/earthstar-project/earthstar-pub/issues/8)
 
 The pub does not write log files so there are none of those to clean up.
+
+## Back up your data
+
+You can use the command-line tool [earthstar-cli](https://github.com/cinnamon-bun/earthstar-cli) to sync workspaces to/from your pub to another computer.  It will make one sqlite file for each workspace, just like the pub does.

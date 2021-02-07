@@ -11,7 +11,7 @@ If you want to use apps deployed to the internet, those will be **https**, so yo
 1. Run on a Raspberry Pi with some kind of self-signed cert or Let's Encrypt for use on your local network (I don't know how to do this)
 2. Run on a Raspberry Pi and expose to the internet through a service like ngrok or pagekite, which give you an **https** address and let anyone on the internet reach you
 3. Run a pub on a hosted service like glitch.com
-4. Run a pub on your same actual computer you're using, not a raspberry pi, because `localhost` is exempt from these *https* rules.
+4. Run a pub on your same actual computer you're using, not a raspberry pi, because `localhost` is exempt from these **https** rules.
 
 This document is about approach #2, Raspberry-Pi-And-Ngrok.  The main README talks about #3, Glitch.
 

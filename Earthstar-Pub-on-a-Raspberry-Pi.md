@@ -6,7 +6,7 @@ Earthstar apps that run in the browser can usually only talk to pubs over https,
 
 Or, you'll need to serve your Earthstar apps over http, e.g. by running them locally instead of on the internet.
 
-You can, however, use [earthstar-cli](https://github.com/cinnamon-bun/earthstar-cli) to sync with your pub, whether or not your pub is on http or https.
+You can, however, use [earthstar-cli](https://github.com/cinnamon-bun/earthstar-cli) to sync with your pub, whether or not your pub is on http or https.  That's also a good way to occasionally back it up to a different computer.
 
 ## Set up the system
 

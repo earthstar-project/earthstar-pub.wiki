@@ -6,7 +6,7 @@ Earthstar **browser apps**, and Earthstar **pubs**, have to both run on **http**
 
 If you run your own apps locally, and your own pubs locally, they'll both be **http** which will work.
 
-If you want to use apps deployed to the internet, those will be **https**, so you'll have to make your own pub reachable over **https**.  There are 2 ways to do this:
+If you want to use apps deployed to the internet, those will be **https**, so you'll have to make your own pub reachable over **https**.  There are 3 ways to do this:
 
 1. Run on a Raspberry Pi with some kind of self-signed cert or Let's Encrypt for use on your local network (I don't know how to do this)
 2. Run on a Raspberry Pi and expose to the internet through a service like ngrok or pagekite, which give you an **https** address and let anyone on the internet reach you

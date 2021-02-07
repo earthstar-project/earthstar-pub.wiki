@@ -1,0 +1,137 @@
+# Earthstar Pub on a Raspberry Pi
+
+This was tested on a Raspberry Pi 3 Model B running a fresh install of "Raspbian 10 (buster)" in Feb 2021.
+
+## Set up the system
+
+First, set a strong password from Start > Preferences > Raspberry Pi Configuration.
+
+Then update the system software:
+
+```sh
+sudo apt-get update
+sudo apt-get upgrade
+sudo apt-get install git gcc g++ make
+```
+
+## Install Node
+
+I used version 12 but it's a little old at this point, consider 14 instead.
+
+```sh
+curl -sL https://deb.nodesource.com/setup_12.x | sudo bash -
+sudo apt install nodejs
+node --version
+npm --version
+```
+
+### Optional: install yarn
+
+Only needed if you're developing code, not needed if you're just running a pub.
+
+```sh
+curl -sL https://dl.yarnpkg.com/debian/pubkey.gpg | sudo apt-key add -
+echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/sources.list.d/yarn.list
+sudo apt-get update && sudo apt-get install yarn
+yarn --version
+``` 
+
+## Set up npm global permissions
+
+Out of the box, you can't run `npm install --global` because of permissions problems.  So let's make our own place in our home directory to save globally installed stuff.
+
+```sh
+mkdir ~/.npm-global
+npm config set prefix ~/.npm-global
+echo 'PATH="$HOME/.npm-global/bin:$PATH"' >> ~/.profile
+source ~/.profile 
+```
+
+### Verify that npm global install works
+
+```sh
+npm install -g cowsay
+cowsay hello
+```
+
+## Install earthstar-pub
+
+```sh
+npm install --global earthstar-pub
+```
+
+This will take some minutes because it has to compile sqlite.
+
+When it's done, verify that it worked and see the command line options for earthstar-pub:
+
+```sh
+earthstar-pub --help
+```
+
+## Set up earthstar-pub
+
+Make a directory for it
+
+```sh
+mkdir ~/mypub
+mkdir ~/mypub/data
+cd ~/mypub
+```
+
+Make a little shell script to launch it with your favorite options.  Save this into `run-pub.sh`:
+```sh
+#!/bin/sh
+
+earthstar-pub --port 3333 --sqlite --dataFolder ~/mypub/data
+```
+
+Make the script executable
+```sh
+chmod u+x run-pub.sh
+```
+
+## Run it
+
+Run it!
+```sh
+./run-pub.sh
+```
+
+View it at http://localhost:3333/ on the raspberry pi's browser to see the pub's web interface.
+
+To use it on another computer on the same network, use http://raspberrypi.local:3333/ or figure out the Pi's IP address.
+
+> **Find the IP address**
+> Run `ifconfig` and look in the `wlan0` section (if it's on wifi) or the `eth0` section (if it's on ethernet).
+
+## Use it from your local network
+
+In any Earthstar app, you can now add http://raspberrypi.local:3333 as a pub.  It will only work when your computer is on the same network as the raspberry pi.
+
+## Use it over the internet
+
+Use a tunnel service to let anyone on the internet access your raspberry pi.
+
+I haven't tried any of these.  Make sure you configure a consistent URL for your service so it's not constantly changing.
+
+* https://ngrok.com/
+* https://github.com/localtunnel/localtunnel
+* https://pagekite.net/
+
+Tell your friends to use your pub -- there is no automated pub discovery, it works by word of mouth.
+
+Also note that pubs don't sync directly with each other, yet -- instead, clients (browser apps) can sync with multiple pubs and this causes those pubs to stay in sync with each other via the clients.
+
+## Keep it running
+
+To keep it running more reliably, especially if you're SSHing into the Pi, consider running it in a `screen` session.
+
+To launch it every time the Pi reboots, ??? TODO
+
+## Maintain it
+
+Keep an eye on the `~/mypub/data` folder to see which workspaces exist and how big they are.
+
+Stop the pub temporarily if you want to delete workspace files from the `/data` folder.  The workspaces will probably come back because users will sync them again.  There is not yet a blocklist for workspaces -- [PRs accepted](https://github.com/earthstar-project/earthstar-pub/issues/8)
+
+The pub does not write log files so there are none of those to clean up.

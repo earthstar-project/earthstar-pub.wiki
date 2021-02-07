@@ -6,6 +6,8 @@ Earthstar apps that run in the browser can usually only talk to pubs over https,
 
 Or, you'll need to serve your Earthstar apps over http, e.g. by running them locally instead of on the internet.
 
+You can, however, use [earthstar-cli](https://github.com/cinnamon-bun/earthstar-cli) to sync with your pub, whether or not your pub is on http or https.
+
 ## Set up the system
 
 First, set a strong password from Start > Preferences > Raspberry Pi Configuration.

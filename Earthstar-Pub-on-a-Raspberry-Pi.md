@@ -137,6 +137,8 @@ I haven't tried any of these.  Make sure you configure a consistent URL for your
 * https://github.com/localtunnel/localtunnel
 * https://pagekite.net/
 
+## Tell your friends to use it
+
 Tell your friends to use your pub -- there is no automated pub discovery, it works by word of mouth.
 
 Also note that pubs don't sync directly with each other, yet -- instead, clients (browser apps) can sync with multiple pubs and this causes those pubs to stay in sync with each other via the clients.

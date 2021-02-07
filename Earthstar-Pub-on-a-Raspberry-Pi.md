@@ -1,5 +1,3 @@
-# Earthstar Pub on a Raspberry Pi
-
 This was tested on a Raspberry Pi 3 Model B running a fresh install of "Raspbian 10 (buster)" in Feb 2021.
 
 ## Set up the system

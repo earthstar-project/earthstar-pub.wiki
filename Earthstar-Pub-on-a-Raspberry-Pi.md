@@ -1,5 +1,11 @@
 This was tested on a Raspberry Pi 3 Model B running a fresh install of "Raspbian 10 (buster)" in Feb 2021.
 
+## Caveats
+
+Earthstar apps that run in the browser can usually only talk to pubs over https, not http, because of browser security policies.  So you'll need to use something like ngrok (described below) to put your raspberry pi on the internet and give it an https address.
+
+Or, you'll need to serve your Earthstar apps over http, e.g. by running them locally instead of on the internet.
+
 ## Set up the system
 
 First, set a strong password from Start > Preferences > Raspberry Pi Configuration.
@@ -105,6 +111,8 @@ To use it on another computer on the same network, use http://raspberrypi.local:
 ## Use it from your local network
 
 In any Earthstar app, you can now add http://raspberrypi.local:3333 as a pub.  It will only work when your computer is on the same network as the raspberry pi.
+
+If the app itself is being served over **https**, then the pub also needs to be on **https** or the browser will refuse to connect to it.  The easiest way to do this is to set up a tunnel service (see the next section).
 
 ## Use it over the internet
 

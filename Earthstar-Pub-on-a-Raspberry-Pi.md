@@ -19,6 +19,8 @@ However you run a pub, **http** or **https**, you can always use the command-lin
 
 ## Set up the system
 
+Start with a fresh install of Raspbian on your Raspberry Pi.  Boot into the desktop view.
+
 First, set a strong password from Start > Preferences > Raspberry Pi Configuration.
 
 Then update the system software:

@@ -1,6 +1,6 @@
 This was tested on a Raspberry Pi 3 Model B running a fresh install of "Raspbian 10 (buster)" in Feb 2021.
 
-## Caveats
+## Things to know: http vs https
 
 Earthstar **browser apps**, and Earthstar **pubs**, have to both run on **http**, or both on **https**, or they can't talk to each other because of browser restrictions.
 
@@ -147,7 +147,7 @@ Also note that pubs don't sync directly with each other, yet -- instead, clients
 
 To keep it running more reliably, especially if you're SSHing into the Pi, consider running it in a `screen` session.
 
-To launch it every time the Pi reboots, ??? TODO
+To launch it every time the Pi reboots, try using `pm2`.  Details in another section below.
 
 ## Maintain it
 
@@ -160,3 +160,72 @@ The pub does not write log files so there are none of those to clean up.
 ## Back up your data
 
 You can use the command-line tool [earthstar-cli](https://github.com/cinnamon-bun/earthstar-cli) to sync workspaces to/from your pub to another computer.  It will make one sqlite file for each workspace, just like the pub does.
+
+
+# Using pm2 to run services persistently
+
+[`pm2`](https://github.com/Unitech/pm2) is a tool to run scripts in the background all the time, make them start on startup, and restart them if they crash.
+
+## Install pm2
+
+```sh
+npm install --global pm2
+```
+
+## Set up your 2 services (pub and tunnel service)
+
+I've skipped over setting up a tunneling service; in this case I've already set up [pagekite](https://pagekite.net/).
+
+```sh
+pm2 start run-pub.sh --name pub
+pm2 start pagekite.py
+```
+
+## Learn to manage your processes
+
+```sh
+# see your processes
+pm2 ls
+
+# start or stop them
+pm2 stop pub
+pm2 start pub
+
+# see more details about one
+pm2 describe pub
+
+# print logs
+pm2 logs
+# show fancy interface with logs
+pm2 monit
+```
+
+## Make it restore the processes on reboot
+
+Make it run when you reboot: follow the instructions this gives you:
+
+```sh
+pm2 startup
+```
+
+Then run `pm2 save` to save your current process list and stop/started state, to be restored at every reboot.  You only have to do this once.
+
+```sh
+pm2 save
+```
+
+Test it by rebooting...
+
+```sh
+sudo shutdown -r now
+```
+
+...after rebooting, check if it's running:
+
+```sh
+pm2 ls
+```
+
+## Keep logs from accumulating
+
+Install [pm2-logrotate](https://github.com/keymetrics/pm2-logrotate) to auto-delete logs from time to time, or they'll fill up the disk.

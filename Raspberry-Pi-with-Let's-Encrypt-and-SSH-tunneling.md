@@ -24,7 +24,7 @@ New folder
 
 `touch proxy.js` 
 
-copy and paste sample code into proxy.js 
+copy and paste sample code into proxy.js (from https://github.com/Roslovets-Inc/greenlock-proxy )
 
 ```js
 const GreenlockProxy = require('greenlock-proxy');

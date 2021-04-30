@@ -2,6 +2,8 @@ This was tested on a Raspberry Pi 3 Model B running a fresh install of "Raspbian
 
 ## Things to know: http vs https
 
+Earthstar pubs are just regular websites served from node using [express](https://expressjs.com/).
+
 Earthstar **browser apps**, and Earthstar **pubs**, have to both run on **http**, or both on **https**, or they can't talk to each other because of browser restrictions.
 
 If you run your own apps locally, and your own pubs locally, they'll both be **http** which will work.

@@ -6,15 +6,35 @@ Use Let's Encrypt to generate and save certificates and private keys for your cu
 * VPS (Virtual Private Server. I'm using a Linode at $5/mo. Other providers: Digital Ocean)
 * Custom domain (or subdomain) and DNS configuration access (I'm using Gandi.net)
 
-## Point the domain to your VPS 
+## Wherever you manage your domain's DNS records
+
+### Point the domain to your VPS 
 
 Create a new A record for your domain (or subdomain) and point it to the IP address of your VPS. 
 
-## Install earthstar-pub
+## On your VPS
+
+### vps basic setup
+
+unfortunately you have to ssh in as root because ports 80 and 443 are considered privileged 
+
+add your public key to the allowed clients list 
+
+### Allow GatewayPorts
+
+in `/etc/SOMEWHERE LOL/sshdconfig or something` uncomment `#GatewayPorts no` and change to yes
+
+TODO:judy
+
+https://superuser.com/a/1194856
+
+## On your Raspberry Pi itself
+
+### Install earthstar-pub
 
 Follow the instructions on the other wiki page: [[Earthstar Pub on a Raspberry Pi]]
 
-## Create a proxy server on your Pi
+### Create a proxy server on your Pi
 
 New folder 
 
@@ -57,7 +77,7 @@ i left `staging: true` for now
 run it `node proxy.js`
 
 
-## SSH tunnel from your Pi to your VPS 
+### SSH tunnel from your Pi to your VPS 
 
 `ssh root@your.domain.com -R 443:localhost:443 -N`
 
@@ -71,7 +91,7 @@ then try to hit your.domain.com in a web browser. it should ask you a bunch of q
 
 after it works, go into `proxy.js` and set `staging: false` and hit your website again to generate real certs! 
 
-## Processes you need to leave running
+### Processes you need to leave running
 
 * ssh tunnel for port 443
 * ssh tunnel for port 80 (which will redirect to https, but you need 80 open so that the Let's Encrypt servers can autorenew your cert. I don't know how this works yet.)

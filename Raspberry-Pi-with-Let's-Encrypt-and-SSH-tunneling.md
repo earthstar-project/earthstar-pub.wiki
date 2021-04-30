@@ -12,7 +12,7 @@ Create a new A record for your domain (or subdomain) and point it to the IP addr
 
 ## Install earthstar-pub
 
-Follow the instructions on the other wiki page [[Earthstar Pub on Raspberry Pi]]
+Follow the instructions on the other wiki page: [[Earthstar Pub on a Raspberry Pi]]
 
 ## Create a proxy server on your Pi
 
@@ -44,3 +44,8 @@ after it works, go into `proxy.js` and set `staging: false` and hit your website
 * ssh tunnel for port 80 (which will redirect to https, but you need 80 open so that the Let's Encrypt servers can autorenew your cert. I don't know how this works yet.)
 * the proxy server `node proxy.js` in whatever folder you made you proxy project in
 * the earthstar pub `./run-pub.sh` in your `mypub/` folder
+
+## Unknowns 
+
+* how to auto renew (gotta set up cron jobs?)
+* if just using greenlock-proxy will work (i used greenlock-express first, then changed to use greenlock-proxy afterwards)

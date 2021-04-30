@@ -10,7 +10,7 @@ If you run your own apps locally, and your own pubs locally, they'll both be **h
 
 If you want to use apps deployed to the internet, those will be **https**, so you'll have to make your own pub reachable over **https**.  There are several ways to do this:
 
-1. Run on a Raspberry Pi with some kind of self-signed cert or Let's Encrypt for use on your local network (I don't know how to do this)
+1. Run on a Raspberry Pi with some kind of self-signed cert or Let's Encrypt for use on your local network: [[Raspberry Pi with Let's Encrypt and SSH tunneling]]
 2. Run on a Raspberry Pi and expose to the internet through a service like ngrok or pagekite, which give you an **https** address and let anyone on the internet reach you
 3. Run a pub on a hosted service like glitch.com
 4. Run a pub on your same actual computer you're using, not a raspberry pi, because `localhost` is exempt from these **https** rules.

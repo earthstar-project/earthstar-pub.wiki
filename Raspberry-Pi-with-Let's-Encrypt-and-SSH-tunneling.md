@@ -17,17 +17,26 @@ Follow the instructions on the other wiki page: [[Earthstar Pub on a Raspberry P
 ## Create a proxy server on your Pi
 
 New folder 
+
 `npm init`, i guess 
+
 `npm i greenlock-proxy --save`
+
 `touch proxy.js` 
+
 copy and paste sample code into proxy.js 
+
 modify it to hold your email address and info
+
 i left `staging: true` for now
+
 run it `node proxy.js`
+
 
 ## SSH tunnel from your Pi to your VPS 
 
 `ssh root@your.domain.com -R 443:localhost:443 -N`
+
 it will ask you for root's password, which you made when you created the Linode/VPS
 
 you also have to do 80 so the Let's Encrypt authority can issue a challenge to 80
